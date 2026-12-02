@@ -1,5 +1,9 @@
 # Hiltron Protec (Integrazione Custom per Home Assistant)
 
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Geekicedev&repository=ha-hiltron-protec&category=integration)
+<!-- ha-marketplace:exclude-end -->
+
 Integrazione nativa per Home Assistant creata per interfacciare le centrali d'allarme serie **Hiltron Protec** (Protec8 e compatibili con modulo di rete/DXETH).
 
 Il componente comunica direttamente con la centrale tramite chiamate HTTP locali con autenticazione Basic, gestendo la lettura degli stati in polling asincrono non bloccante via `DataUpdateCoordinator`.
@@ -23,6 +27,7 @@ Il componente comunica direttamente con la centrale tramite chiamate HTTP locali
 
 * **Ambiente esclusivamente LAN**: Si raccomanda caldamente l'impiego di questa integrazione **esclusivamente all'interno della stessa rete locale (LAN)** tra l'istanza di Home Assistant e la scheda di rete della centrale Hiltron.
 * È vivamente sconsigliato esporre l'interfaccia HTTP della centrale direttamente su Internet o effettuare port forwarding.
+<!-- ha-marketplace:exclude-start -->
 ## Installazione
 
 ### Tramite Home Assistant Marketplace (Consigliato)
@@ -44,6 +49,7 @@ In alternativa, puoi installare l'integrazione manualmente:
    /config/custom_components/hiltron/
    ```
 5. Riavvia Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configurazione
 
