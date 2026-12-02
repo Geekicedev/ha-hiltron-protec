@@ -41,7 +41,7 @@ Il componente comunica direttamente con la centrale tramite chiamate HTTP locali
 
 Se non utilizzi HACS, puoi installare l'integrazione manualmente:
 
-1. Vai nella sezione [Releases](https://github.com/Geekice1/ha-hiltron-protec/releases) del repository.
+1. Vai nella sezione [Releases](https://github.com/Geekicedev/ha-hiltron-protec/releases) del repository.
 2. Scarica il file **`custom_components.zip`** allegato all'ultima release.
 3. Estrai l'archivio sul tuo computer.
 4. Copia la cartella `hiltron` all'interno della cartella `custom_components` della tua configurazione di Home Assistant:
