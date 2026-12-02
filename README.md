@@ -25,21 +25,16 @@ Il componente comunica direttamente con la centrale tramite chiamate HTTP locali
 * È vivamente sconsigliato esporre l'interfaccia HTTP della centrale direttamente su Internet o effettuare port forwarding.
 ## Installazione
 
-### Tramite HACS (Consigliato)
+### Tramite Home Assistant Marketplace (Consigliato)
 
-1. Apri **HACS** nella tua istanza di Home Assistant.
-2. Vai nella sezione **Integrazioni**.
-3. Clicca sui tre puntini in alto a destra e seleziona **Repository personalizzati** (*Custom repositories*).
-4. Incolla l'URL del tuo repository GitHub:
-   ```
-   https://github.com/Geekicedev/ha-hiltron-protec
-   ```
-5. Seleziona **Integrazione** come categoria e clicca su **Aggiungi**.
-6. Cerca **Hiltron Protec** nella lista di HACS, clicca su **Scarica** e riavvia Home Assistant.
+1. Apri **Impostazioni** -> **Marketplace** nella tua istanza di Home Assistant (disponibile da Home Assistant 2026.11).
+2. Cerca **Hiltron Protec** nel Marketplace e apri la pagina dell'integrazione.
+3. Seleziona **Installa** e attendi il completamento.
+4. Vai in **Impostazioni** -> **Dispositivi e Servizi** -> **Aggiungi integrazione** e cerca **Hiltron Protec** per avviare la configurazione.
 
 ### Installazione Manuale
 
-Se non utilizzi HACS, puoi installare l'integrazione manualmente:
+In alternativa, puoi installare l'integrazione manualmente:
 
 1. Vai nella sezione [Releases](https://github.com/Geekicedev/ha-hiltron-protec/releases) del repository.
 2. Scarica il file **`custom_components.zip`** allegato all'ultima release.
