@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "hiltron_ip": "Indirizzo IP",
+          "mac": "Indirizzo MAC",
+          "password": "Password DXETH",
+          "user_code": "Codice utente"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Credenziali non valide",
+      "cannot_connect": "Impossibile connettersi alla centrale",
+      "invalid_data": "La centrale ha restituito dati non validi"
+    }
+  }
+}

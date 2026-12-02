@@ -1,11 +1,11 @@
 {
   "domain": "hiltron",
   "name": "Hiltron Protec",
-  "version": "2.0.2",
-  "codeowners": [],
+  "codeowners": ["@Geekice1"],
   "config_flow": true,
-  "dependencies": [],
-  "documentation": "",
+  "documentation": "https://github.com/Geekice1/ha-hiltron-protec",
+  "issue_tracker": "https://github.com/Geekice1/ha-hiltron-protec/issues",
   "iot_class": "local_polling",
-  "requirements": []
+  "requirements": [],
+  "version": "2.0.2"
 }

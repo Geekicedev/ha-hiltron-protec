@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "hiltron_ip": "IP address",
+          "mac": "MAC address",
+          "password": "DXETH password",
+          "user_code": "User code"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid credentials",
+      "cannot_connect": "Unable to connect to the panel",
+      "invalid_data": "The panel returned invalid data"
+    }
+  }
+}
