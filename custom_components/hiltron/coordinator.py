@@ -1,6 +1,6 @@
+import asyncio
 import logging
 from datetime import timedelta
-import async_timeout
 import aiohttp
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -25,7 +25,7 @@ class HiltronDataUpdateCoordinator(DataUpdateCoordinator):
     async def _async_update_data(self):
         headers = {"Authorization": f"Basic {self.auth_token}"}
         try:
-            async with async_timeout.timeout(3):
+            async with asyncio.timeout(3):
                 async with self.session.get(self.url, headers=headers) as response:
                     if response.status != 200:
                         raise UpdateFailed(f"Errore HTTP dalla centrale: {response.status}")
@@ -41,7 +41,7 @@ class HiltronDataUpdateCoordinator(DataUpdateCoordinator):
         headers = {"Authorization": f"Basic {self.auth_token}"}
         url = f"{self.url}?key={key_param}"
         try:
-            async with async_timeout.timeout(3):
+            async with asyncio.timeout(3):
                 async with self.session.get(url, headers=headers) as response:
                     return response.status == 200
         except Exception as err:
