@@ -8,12 +8,23 @@
           "password": "DXETH password",
           "user_code": "User code"
         }
+      },
+      "reauth_confirm": {
+        "title": "Update Hiltron credentials",
+        "description": "Enter the new DXETH password and user code.",
+        "data": {
+          "password": "DXETH password",
+          "user_code": "User code"
+        }
       }
     },
     "error": {
       "invalid_auth": "Invalid credentials",
       "cannot_connect": "Unable to connect to the panel",
       "invalid_data": "The panel returned invalid data"
+    },
+    "abort": {
+      "already_configured": "This panel is already configured"
     }
   }
 }

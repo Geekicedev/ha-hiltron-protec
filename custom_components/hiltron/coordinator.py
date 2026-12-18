@@ -5,6 +5,7 @@ import aiohttp
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -27,12 +28,16 @@ class HiltronDataUpdateCoordinator(DataUpdateCoordinator):
         try:
             async with asyncio.timeout(3):
                 async with self.session.get(self.url, headers=headers) as response:
+                    if response.status == 401:
+                        raise ConfigEntryAuthFailed("Credenziali Hiltron non valide")
                     if response.status != 200:
                         raise UpdateFailed(f"Errore HTTP dalla centrale: {response.status}")
                     data = await response.read()
                     if not data or len(data) <= 40:
                         raise UpdateFailed("Dati ricevuti dalla centrale incompleti o vuoti")
                     return data
+        except ConfigEntryAuthFailed:
+            raise
         except Exception as err:
             raise UpdateFailed(f"Impossibile comunicare con la centrale Hiltron: {err}")
 
@@ -43,7 +48,24 @@ class HiltronDataUpdateCoordinator(DataUpdateCoordinator):
         try:
             async with asyncio.timeout(3):
                 async with self.session.get(url, headers=headers) as response:
-                    return response.status == 200
+                    if response.status != 200:
+                        _LOGGER.error(
+                            "Il pannello Hiltron ha risposto con HTTP %s al comando key=%s",
+                            response.status,
+                            key_param,
+                        )
+                        raise HomeAssistantError(
+                            f"Il pannello Hiltron ha risposto con HTTP {response.status} "
+                            "durante l'invio del comando."
+                        )
+                    return True
+        except HomeAssistantError:
+            raise
         except Exception as err:
-            _LOGGER.error("Errore nell'invio del comando key=%s: %s", key_param, err)
-            return False
+            _LOGGER.exception(
+                "Errore nell'invio del comando key=%s al pannello Hiltron",
+                key_param,
+            )
+            raise HomeAssistantError(
+                "Impossibile comunicare con la centrale Hiltron durante l'invio del comando."
+            ) from err
