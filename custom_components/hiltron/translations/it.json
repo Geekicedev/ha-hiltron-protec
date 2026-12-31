@@ -24,7 +24,8 @@
       "invalid_data": "La centrale ha restituito dati non validi"
     },
     "abort": {
-      "already_configured": "Questa centrale è già configurata"
+      "already_configured": "Questa centrale è già configurata",
+      "reauth_successful": "Riautenticazione completata con successo"
     }
   }
 }

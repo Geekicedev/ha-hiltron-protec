@@ -24,7 +24,8 @@
       "invalid_data": "The panel returned invalid data"
     },
     "abort": {
-      "already_configured": "This panel is already configured"
+      "already_configured": "This panel is already configured",
+      "reauth_successful": "Re-authentication was successful"
     }
   }
 }

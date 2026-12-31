@@ -1,9 +1,13 @@
+import logging
+
 from homeassistant.components.alarm_control_panel import (
     AlarmControlPanelEntity,
     AlarmControlPanelEntityFeature,
     AlarmControlPanelState,
 )
 from .const import DOMAIN
+
+_LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = hass.data[DOMAIN][entry.entry_id]
@@ -12,6 +16,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 class HiltronAlarmPanel(AlarmControlPanelEntity):
     def __init__(self, coordinator, entry):
         self.coordinator = coordinator
+        self._last_unknown_state = None
         self._attr_unique_id = f"hiltron_alarm_panel_{entry.entry_id}"
         self._attr_name = "Centrale"
         self._attr_supported_features = (
@@ -43,7 +48,8 @@ class HiltronAlarmPanel(AlarmControlPanelEntity):
         if not data or len(data) <= 34:
             return None
         
-        state_byte = f"{data[34]:02x}"
+        state_value = data[34]
+        state_byte = f"{state_value:02x}"
         if state_byte == '03':
             return AlarmControlPanelState.TRIGGERED
         elif (int(state_byte[0], 16) & 1) > 0:
@@ -57,7 +63,16 @@ class HiltronAlarmPanel(AlarmControlPanelEntity):
             '5': AlarmControlPanelState.ARMED_HOME,
             'd': AlarmControlPanelState.ARMED_NIGHT,
         }
-        return STATUS_MAP.get(state_byte[1], None)
+        state = STATUS_MAP.get(state_byte[1])
+        if state is None and state_value != self._last_unknown_state:
+            _LOGGER.warning(
+                "Stato centrale Hiltron non riconosciuto: valore grezzo=%r, hex=%s, bin=%s",
+                state_value,
+                hex(state_value),
+                bin(state_value),
+            )
+            self._last_unknown_state = state_value
+        return state
 
     async def async_added_to_hass(self):
         self.async_on_remove(self.coordinator.async_add_listener(self.async_write_ha_state))
