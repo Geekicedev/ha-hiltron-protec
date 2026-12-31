@@ -52,6 +52,9 @@ class HiltronAlarmPanel(AlarmControlPanelEntity):
         state_byte = f"{state_value:02x}"
         if state_byte == '03':
             return AlarmControlPanelState.TRIGGERED
+        if state_value == 0x0F:
+            # Stato scattato da parziale B (armed_night).
+            return AlarmControlPanelState.TRIGGERED
         elif (int(state_byte[0], 16) & 1) > 0:
             return AlarmControlPanelState.ARMING
         elif (int(state_byte[0], 16) & 2) > 0:
