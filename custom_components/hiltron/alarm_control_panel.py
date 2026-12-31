@@ -55,6 +55,9 @@ class HiltronAlarmPanel(AlarmControlPanelEntity):
         if state_value == 0x0F:
             # Stato scattato da parziale B (armed_night).
             return AlarmControlPanelState.TRIGGERED
+        if state_value == 0x07:
+            # Stato scattato da attivo in casa (armed_home).
+            return AlarmControlPanelState.TRIGGERED
         elif (int(state_byte[0], 16) & 1) > 0:
             return AlarmControlPanelState.ARMING
         elif (int(state_byte[0], 16) & 2) > 0:
